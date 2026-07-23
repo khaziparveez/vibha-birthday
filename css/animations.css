@@ -1,0 +1,178 @@
+/**
+ * Premium Cinematic Birthday Animation - GPU-Accelerated Animations
+ * Author: Antigravity
+ * Co-developed with the USER.
+ * 
+ * Provides:
+ * - 3D Box falling, landing bounce, and breathing keyframes
+ * - Lid launch and side panel fold-down transformations
+ * - Photo rising and floating cycles
+ * - Wax seal cracking/sliding animations
+ * - Text gradient shimmers
+ */
+
+/* --- 3D Box Actions are now handled programmatically via WebGL in giftbox.js --- */
+
+/* --- Portal & Magic Circle --- */
+.magic-circle-ring.spin-cw {
+  animation: rotateClockwise 25s linear infinite;
+}
+
+.magic-circle-ring.spin-ccw {
+  animation: rotateCounterClockwise 18s linear infinite;
+}
+
+@keyframes rotateClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotateCounterClockwise {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* --- Photo Frame --- */
+.photo-revealed {
+  transform: translateY(-50px) scale(1.0) rotate(0deg) !important;
+  opacity: 1 !important;
+  animation: floatPhoto 4s ease-in-out infinite 2.5s; /* floats gently once revealed */
+}
+
+@keyframes floatPhoto {
+  0%, 100% {
+    transform: translateY(-50px) translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-50px) translateY(-14px) rotate(2deg);
+  }
+}
+
+/* --- Vintage Letter Unfolding --- */
+.seal-broken .wax-left {
+  transform: translateX(-40px) rotate(-15deg);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1.0), opacity 0.6s ease;
+}
+
+.seal-broken .wax-right {
+  transform: translateX(40px) rotate(15deg);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1.0), opacity 0.6s ease;
+}
+
+.seal-broken {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease 0.3s;
+}
+
+/* Open Animation */
+.letter-unfolded {
+  height: 520px !important;
+  padding: 22px 16px !important;
+  transform: scale(1.0) translateY(80px) !important;
+  opacity: 1 !important;
+}
+
+.letter-unfolded .parchment-body {
+  opacity: 1;
+}
+
+/* Typewriter cursor blinking */
+.parchment-body::after {
+  content: '|';
+  color: #3b2314;
+  animation: blinkCursor 0.8s step-end infinite;
+}
+.letter-unfolded.typing-done .parchment-body::after {
+  display: none; /* remove cursor once typing finishes */
+}
+
+@keyframes blinkCursor {
+  from, to { color: transparent }
+  50% { color: #3b2314 }
+}
+
+/* Signature drawing shimmer */
+.signature-visible {
+  opacity: 1 !important;
+}
+
+/* --- Celebration Shimmer --- */
+#celebrationText.active {
+  animation: floatText 4s ease-in-out infinite, shimmerText 6s linear infinite;
+}
+
+@keyframes floatText {
+  0%, 100% {
+    transform: translateY(0);
+    filter: drop-shadow(0 0 15px rgba(241,196,15,0.4));
+  }
+  50% {
+    transform: translateY(-16px);
+    filter: drop-shadow(0 0 35px rgba(241,196,15,0.75));
+  }
+}
+
+@keyframes shimmerText {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+/* --- Interactive Gift Box Keyframes & Classes --- */
+
+/* Floating Gift Box Wrapper */
+@keyframes floatBox {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Outline Pulse & Rotation */
+@keyframes pulseOutline {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.95);
+    box-shadow: 0 0 10px rgba(241, 196, 15, 0.1);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(180deg) scale(1.04);
+    box-shadow: 0 0 25px rgba(241, 196, 15, 0.45);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg) scale(0.95);
+    box-shadow: 0 0 10px rgba(241, 196, 15, 0.1);
+  }
+}
+
+/* Single Click 360° Rotation */
+.box-rotating .gift-box-3d {
+  animation: rotate360 1.5s cubic-bezier(0.25, 1.0, 0.5, 1.0) forwards;
+}
+
+@keyframes rotate360 {
+  0% {
+    transform: rotateX(-20deg) rotateY(45deg);
+  }
+  50% {
+    transform: rotateX(-12deg) rotateY(225deg) scale(1.08);
+  }
+  100% {
+    transform: rotateX(-20deg) rotateY(405deg);
+  }
+}
+
+/* Dynamic Shadow size change during Y-axis rotation */
+.box-rotating .gift-box-shadow {
+  animation: shadowRotate 1.5s cubic-bezier(0.25, 1.0, 0.5, 1.0) forwards;
+}
+
+@keyframes shadowRotate {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotateX(90deg) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) rotateX(90deg) scale(0.8);
+    opacity: 0.5;
+  }
+}

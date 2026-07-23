@@ -1,0 +1,225 @@
+/**
+ * Premium Cinematic Birthday Animation - Responsive Design
+ * Author: Antigravity
+ * Co-developed with the USER.
+ * 
+ * Adapts typography, 3D gift sizing, parchment sizes, and celebration text for smaller screens.
+ */
+
+/* Medium Devices (Tablets, less than 768px) */
+@media (max-width: 768px) {
+  .landing-card {
+    padding: 35px 25px;
+  }
+  
+  .landing-card h1 {
+    font-size: 1.8rem;
+  }
+
+  /* Shrink 3D Gift Box slightly */
+  #giftBoxContainer {
+    width: 170px;
+    height: 170px;
+  }
+
+  .box-face {
+    width: 170px;
+    height: 170px;
+  }
+
+  .base-bottom { transform: rotateX(90deg) translateZ(-85px); }
+  .base-front { transform: rotateY(0deg) translateZ(85px); }
+  .base-back { transform: rotateY(180deg) translateZ(85px); }
+  .base-left { transform: rotateY(270deg) translateZ(85px); }
+  .base-right { transform: rotateY(90deg) translateZ(85px); }
+
+  .base-front::after, .base-back::after, .base-left::after, .base-right::after {
+    left: 73px;
+    width: 24px;
+  }
+
+  /* Shrink Box Lid */
+  .box-lid {
+    width: 178px;
+    height: 35px;
+  }
+  .lid-face {
+    height: 35px;
+  }
+  .lid-top {
+    width: 178px;
+    height: 178px;
+    transform: rotateX(90deg) translateZ(4px);
+  }
+  .lid-top::after { left: 77px; }
+  .lid-top::before { top: 77px; }
+  
+  .lid-front { width: 178px; transform: rotateY(0deg) translateZ(89px) translateY(-17px); }
+  .lid-back { width: 178px; transform: rotateY(180deg) translateZ(89px) translateY(-17px); }
+  .lid-left { width: 178px; transform: rotateY(270deg) translateZ(89px) translateY(-17px); }
+  .lid-right { width: 178px; transform: rotateY(90deg) translateZ(89px) translateY(-17px); }
+  
+  .lid-front::after, .lid-back::after, .lid-left::after, .lid-right::after { left: 77px; }
+  
+  .ribbon-bow-container {
+    top: 89px;
+    left: 89px;
+  }
+  
+  .bow-loop {
+    width: 42px;
+    height: 20px;
+  }
+
+  /* Shrink photo container */
+  #photoContainer {
+    width: 200px;
+    height: 200px;
+  }
+
+  /* Scale letter paper */
+  .vintage-letter {
+    height: 60px;
+  }
+  
+  .letter-unfolded {
+    height: 460px !important;
+    transform: scale(0.95) translateY(50px) !important;
+  }
+
+  .letter-text {
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+
+  /* Shrink celebration title */
+  #celebrationText {
+    font-size: 2.8rem;
+    padding: 0 15px;
+  }
+}
+
+/* Small Devices (Phones, less than 480px) */
+@media (max-width: 480px) {
+  .landing-card {
+    padding: 25px 20px;
+  }
+  
+  .landing-card h1 {
+    font-size: 1.5rem;
+  }
+
+  .landing-card p {
+    font-size: 0.85rem;
+    margin-bottom: 25px;
+  }
+
+  .action-btn {
+    padding: 12px 28px;
+    font-size: 0.9rem;
+  }
+
+  /* Portal Size on Mobile */
+  .portal-svg-container {
+    width: 180px;
+    height: 180px;
+  }
+
+  /* Further Shrink 3D Gift Box for Mobile screen */
+  #giftBoxContainer {
+    width: 140px;
+    height: 140px;
+  }
+
+  .box-face {
+    width: 140px;
+    height: 140px;
+  }
+
+  .base-bottom { transform: rotateX(90deg) translateZ(-70px); }
+  .base-front { transform: rotateY(0deg) translateZ(70px); }
+  .base-back { transform: rotateY(180deg) translateZ(70px); }
+  .base-left { transform: rotateY(270deg) translateZ(70px); }
+  .base-right { transform: rotateY(90deg) translateZ(70px); }
+
+  .base-front::after, .base-back::after, .base-left::after, .base-right::after {
+    left: 58px;
+    width: 24px;
+  }
+
+  /* Shrink Box Lid */
+  .box-lid {
+    width: 146px;
+    height: 30px;
+  }
+  .lid-face {
+    height: 30px;
+  }
+  .lid-top {
+    width: 146px;
+    height: 146px;
+    transform: rotateX(90deg) translateZ(4px);
+  }
+  .lid-top::after { left: 61px; }
+  .lid-top::before { top: 61px; }
+  
+  .lid-front { width: 146px; transform: rotateY(0deg) translateZ(73px) translateY(-17px); }
+  .lid-back { width: 146px; transform: rotateY(180deg) translateZ(73px) translateY(-17px); }
+  .lid-left { width: 146px; transform: rotateY(270deg) translateZ(73px) translateY(-17px); }
+  .lid-right { width: 146px; transform: rotateY(90deg) translateZ(73px) translateY(-17px); }
+  
+  .lid-front::after, .lid-back::after, .lid-left::after, .lid-right::after { left: 61px; }
+  
+  .ribbon-bow-container {
+    top: 73px;
+    left: 73px;
+  }
+  
+  .bow-loop {
+    width: 35px;
+    height: 16px;
+  }
+
+  /* Shrink photo container */
+  #photoContainer {
+    width: 160px;
+    height: 160px;
+  }
+
+  /* Scale letter paper */
+  .letter-unfolded {
+    height: 420px !important;
+    transform: scale(0.92) translateY(25px) !important;
+  }
+
+  .letter-text {
+    font-size: 1.2rem;
+    line-height: 1.45;
+  }
+  
+  .signature-svg {
+    width: 140px;
+    height: 50px;
+  }
+
+  /* Shrink celebration title */
+  #celebrationText {
+    font-size: 1.95rem;
+  }
+  
+  #uiControls {
+    top: 15px;
+    right: 15px;
+    gap: 10px;
+  }
+  
+  .control-btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .control-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}

@@ -1,0 +1,573 @@
+/**
+ * Premium Cinematic Birthday Animation - Main Stylesheet
+ * Author: Antigravity
+ * Co-developed with the USER.
+ * 
+ * Provides:
+ * - Color tokens & Design variables
+ * - Global reset and full-screen canvas layout
+ * - Glassmorphic Landing overlay
+ * - Circular photo frame styling
+ * - Vintage parchment paper letter
+ * - Audio controls UI
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Pinyon+Script&display=swap');
+
+:root {
+  --midnight-blue: #04061a;
+  --deep-purple: #0d0b30;
+  --royal-blue: #181245;
+  --gold-grad: linear-gradient(135deg, #ffe066 0%, #f39c12 50%, #d35400 100%);
+  --gold-color: #f1c40f;
+  --gold-glow: 0 0 25px rgba(241, 196, 15, 0.65);
+  --soft-pink: #ff99dd;
+  --emerald-green: #2ecc71;
+  --white-glow: 0 0 15px rgba(255, 255, 255, 0.8);
+  
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-cursive: 'Pinyon Script', cursive;
+  
+  --glass-bg: rgba(13, 11, 48, 0.45);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--midnight-blue);
+  font-family: var(--font-sans);
+  color: #ffffff;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Canvases */
+.fullscreen-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#celebrationCanvas {
+  pointer-events: none;
+  z-index: 10;
+}
+
+#particleCanvas {
+  pointer-events: none;
+  z-index: 8;
+}
+
+#skyCanvas {
+  z-index: 1;
+}
+
+/* Scene Overlays */
+.scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.hidden {
+  display: none !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Top UI Control */
+#uiControls {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  z-index: 100;
+  display: flex;
+  gap: 15px;
+}
+
+.control-btn {
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.control-btn:hover {
+  transform: scale(1.1);
+  border-color: rgba(241, 196, 15, 0.5);
+  box-shadow: 0 0 15px rgba(241, 196, 15, 0.3), var(--glass-shadow);
+}
+
+.control-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: #ffffff;
+  transition: fill 0.3s ease;
+}
+
+.control-btn:hover svg {
+  fill: var(--gold-color);
+}
+
+/* --- Landing Start Screen --- */
+#landingOverlay {
+  background-color: rgba(4, 6, 26, 0.85);
+  z-index: 1000;
+  transition: opacity 1.2s ease-out;
+}
+
+.landing-card {
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 50px 40px;
+  border-radius: 24px;
+  text-align: center;
+  max-width: 450px;
+  width: 90%;
+  transform: translateY(0);
+  transition: transform 0.6s ease;
+}
+
+.landing-card h1 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.landing-card p {
+  font-size: 0.95rem;
+  color: #b0b5da;
+  line-height: 1.6;
+  margin-bottom: 35px;
+}
+
+.action-btn {
+  background: var(--gold-grad);
+  border: none;
+  color: #04061a;
+  padding: 16px 36px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  box-shadow: var(--gold-glow);
+  outline: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+}
+
+.action-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 35px rgba(241, 196, 15, 0.9);
+}
+
+/* --- Scene 2 & 3: Flash and Lens Flare overlay --- */
+#screenFlash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 99;
+}
+
+#lensFlare {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,224,102,0.8) 15%, rgba(255,153,0,0.3) 45%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 98;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+/* --- Scene 3: SVG Magic Circle --- */
+#portalScene {
+  pointer-events: none;
+  z-index: 6;
+}
+
+.portal-svg-container {
+  width: 250px;
+  height: 250px;
+  position: relative;
+  opacity: 0;
+  transform: scale(0.2);
+  transition: opacity 1.5s ease-out, transform 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.portal-svg-container.portal-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.magic-circle-ring {
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+/* --- Scene 4: 3D Gift Box --- */
+#giftBoxScene {
+  z-index: 7;
+}
+
+#giftBoxContainer {
+  width: 200px;
+  height: 200px;
+  perspective: 1200px;
+  position: relative;
+  cursor: pointer;
+  transform: translateY(-800px);
+  will-change: transform;
+}
+
+#webglContainer {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  outline: none;
+}
+
+/* --- Scene 6: Friend Photo Container --- */
+#photoScene {
+  z-index: 9;
+}
+
+#photoContainer {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  padding: 8px;
+  background: var(--gold-grad);
+  box-shadow: 0 0 45px rgba(241, 196, 15, 0.7), 0 10px 30px rgba(0,0,0,0.5);
+  transform: translateY(200px) scale(0.1) rotate(45deg);
+  opacity: 0;
+  transition: transform 2.5s cubic-bezier(0.165, 0.84, 0.44, 1.0), opacity 2.5s ease-out;
+  will-change: transform, opacity;
+}
+
+.photo-inner-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #0d0b30;
+  background-color: #110e3d;
+}
+
+.friend-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- Scene 7: Vintage Letter Parchment --- */
+#letterScene {
+  z-index: 12;
+}
+
+.vintage-letter-container {
+  width: 85%;
+  max-width: 580px;
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.vintage-letter {
+  width: 100%;
+  height: 60px; /* starts rolled up/flat */
+  background-color: #f2e6ce;
+  background-image: radial-gradient(rgba(0,0,0,0.04) 1px, transparent 0), radial-gradient(rgba(0,0,0,0.02) 2px, transparent 0);
+  background-size: 8px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(139, 90, 43, 0.4);
+  box-shadow: inset 0 0 25px rgba(139, 90, 43, 0.5), 0 10px 40px rgba(0,0,0,0.6);
+  position: relative;
+  padding: 10px;
+  opacity: 0;
+  transform: scale(0.7) translateY(200px);
+  transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1.0), opacity 1.2s ease-out, height 1.0s cubic-bezier(0.25, 0.8, 0.25, 1.0), padding 1.0s ease;
+  overflow: hidden;
+}
+
+.letter-scene-active .vintage-letter {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.parchment-body {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 10px 16px;
+  opacity: 0;
+  transition: opacity 0.8s ease-in 0.4s;
+  /* Scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 90, 43, 0.3) transparent;
+}
+
+.parchment-body::-webkit-scrollbar {
+  width: 6px;
+}
+.parchment-body::-webkit-scrollbar-thumb {
+  background: rgba(139, 90, 43, 0.3);
+  border-radius: 10px;
+}
+
+.letter-text {
+  font-family: var(--font-cursive);
+  font-size: 1.3rem;
+  color: #3b2314;
+  line-height: 1.45;
+  text-shadow: 0.5px 0.5px 1px rgba(0,0,0,0.15);
+  white-space: pre-wrap;
+}
+
+/* Wax Seal Button */
+#waxSeal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  cursor: pointer;
+  z-index: 20;
+  transition: transform 0.3s ease, opacity 0.6s ease;
+}
+
+#waxSeal:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.wax-body {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #a81c1c 0%, #700606 80%);
+  border-radius: 50%;
+  border: 3px solid #8f1212;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.wax-body::before {
+  content: 'H'; /* Crest */
+  font-family: var(--font-cursive);
+  font-weight: bold;
+  font-size: 2.2rem;
+  color: #f1c40f;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Split seal animation */
+.wax-left, .wax-right {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.6s ease;
+}
+.wax-left { left: 0; }
+.wax-right { right: 0; }
+
+.wax-seal-part {
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle, #a81c1c 0%, #700606 80%);
+  border-radius: 50%;
+  border: 3px solid #8f1212;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.wax-seal-part::before {
+  content: '★';
+  color: #f1c40f;
+  font-size: 1.5rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+.wax-left .wax-seal-part { margin-left: 0; }
+.wax-right .wax-seal-part { margin-left: -35px; }
+
+/* Signature container flat */
+.signature-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 15px;
+  opacity: 0;
+  transition: opacity 1.0s ease;
+}
+
+.signature-svg {
+  width: 180px;
+  height: 60px;
+}
+
+#signaturePath {
+  stroke: #c2952b; /* Gold marker */
+  stroke-width: 3.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- Scene 8: Grand Celebration Overlay --- */
+#celebrationScene {
+  z-index: 15;
+  pointer-events: none;
+  text-align: center;
+  flex-direction: column;
+}
+
+#celebrationText {
+  font-size: 4.0rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: linear-gradient(to right, #ffe680, #f1c40f, #f39c12, #ffe680);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 20px rgba(241,196,15,0.45));
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 2.0s ease, transform 2.0s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#celebrationText.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* --- Scene 9: Final Quote --- */
+#quoteScene {
+  z-index: 20;
+  background-color: rgba(4,6,26,0.0);
+  transition: background-color 3.0s ease;
+}
+
+#quoteScene.fade-out-sky {
+  background-color: rgba(4,6,26,1.0); /* fades completely to black */
+}
+
+#finalQuoteText {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 1.6rem;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.85);
+  text-shadow: 0 0 20px rgba(255,255,255,0.4);
+  opacity: 0;
+  transition: opacity 3.0s ease;
+  text-align: center;
+  padding: 20px;
+}
+
+#finalQuoteText.quote-active {
+  opacity: 1;
+}
+
+/* --- Interactive Gift Box Style Additions (Three.js) --- */
+
+#webglContainer {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='%23f1c40f' d='M8 2v16h4v12l10-18h-6l6-10z'/%3E%3Ccircle cx='8' cy='2' r='2' fill='%23fff'/%3E%3C/svg%3E") 8 2, pointer;
+}
+
+/* Hover Hints tags */
+.box-hint-container {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%) translateY(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s cubic-bezier(0.25, 0.8, 0.25, 1.0), transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1.0);
+  z-index: 100;
+}
+
+#giftBoxScene:not(.hidden):hover .box-hint-container {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.box-hint-click, .box-hint-dbclick {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(241, 196, 15, 0.7);
+  background: rgba(13, 11, 48, 0.82);
+  padding: 6px 14px;
+  border-radius: 30px;
+  border: 1px solid rgba(241, 196, 15, 0.25);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+}

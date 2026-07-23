@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday! - A Cinematic Journey</title>
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="An interactive, 3D cinematic birthday greeting and celebration card designed with animations and sounds.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <div id="app">
+    
+    <!-- Canvases for 60 FPS Particle Systems -->
+    <canvas id="skyCanvas" class="fullscreen-canvas"></canvas>
+    <canvas id="particleCanvas" class="fullscreen-canvas"></canvas>
+    <canvas id="celebrationCanvas" class="fullscreen-canvas"></canvas>
+    
+    <!-- Screen Flash Bloom & Lens Flare effects -->
+    <div id="screenFlash"></div>
+    <div id="lensFlare"></div>
+
+    <!-- UI Audio Controls (Mute/Pause) -->
+    <div id="uiControls" class="hidden">
+      <!-- Mute/Unmute Toggle -->
+      <button id="soundToggle" class="control-btn" title="Toggle Sound">
+        <!-- Unmuted Icon -->
+        <svg id="iconUnmuted" class="audio-icon" viewBox="0 0 24 24">
+          <path d="M12 2L6.5 7.5H2v9h4.5L12 22V2zm4.5 10c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <!-- Muted Icon (Hidden initially) -->
+        <svg id="iconMuted" class="audio-icon hidden" viewBox="0 0 24 24">
+          <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+        </svg>
+      </button>
+      
+      <!-- Music Play/Pause Toggle -->
+      <button id="musicToggle" class="control-btn" title="Toggle Music">
+        <!-- Music Note Icon -->
+        <svg id="iconMusicPlay" class="music-icon" viewBox="0 0 24 24">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h6V3h-8z"/>
+        </svg>
+        <!-- Music Paused Icon (Hidden initially) -->
+        <svg id="iconMusicPause" class="music-icon hidden" viewBox="0 0 24 24">
+          <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scene 0: Landing Permission Screen (Required for audio auto-play constraints) -->
+    <section id="landingOverlay" class="scene">
+      <div class="landing-card">
+        <h1>A Magical Journey</h1>
+        <p>You have received a magical invitation from a friend. For the complete emotional, musical, and visual experience, please make sure your sound is turned on.</p>
+        <button id="playOverlayBtn" class="action-btn">BEGIN THE JOURNEY</button>
+      </div>
+    </section>
+
+    <!-- Scene 3: Magical Portal -->
+    <section id="portalScene" class="scene hidden">
+      <div class="portal-svg-container">
+        <!-- SVG Magic Circle Runic Gate -->
+        <svg class="magic-circle-ring spin-cw" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" stroke="#f1c40f" stroke-width="1.2" fill="none" stroke-dasharray="3, 3" />
+          <circle cx="50" cy="50" r="42" stroke="#f39c12" stroke-width="1.8" fill="none" />
+          <path d="M 50,8 A 42,42 0 0,0 8,50 L 92,50 A 42,42 0 0,0 50,8 Z" stroke="#ffe066" stroke-width="0.6" fill="none" opacity="0.5" />
+          <polygon points="50,12 83,68 17,68" stroke="#f1c40f" stroke-width="1.0" fill="none" />
+          <polygon points="50,88 83,32 17,32" stroke="#f1c40f" stroke-width="1.0" fill="none" opacity="0.6" />
+          <circle cx="50" cy="50" r="26" stroke="#f39c12" stroke-width="0.8" fill="none" stroke-dasharray="6, 3" />
+        </svg>
+        <svg class="magic-circle-ring spin-ccw" viewBox="0 0 100 100" style="position: absolute; top:0; left:0;">
+          <circle cx="50" cy="50" r="38" stroke="#ffe680" stroke-width="0.6" fill="none" stroke-dasharray="10, 5" />
+          <circle cx="50" cy="50" r="32" stroke="#f1c40f" stroke-width="0.8" fill="none" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Scene 4 & 5: 3D Royal Gift Box (Three.js WebGL) -->
+    <section id="giftBoxScene" class="scene hidden">
+      <div id="webglContainer"></div>
+      
+      <!-- Hover hints -->
+      <div class="box-hint-container">
+        <div class="box-hint-click">Drag to Rotate (360°)</div>
+        <div class="box-hint-dbclick">Double Click to Open</div>
+      </div>
+    </section>
+
+    <!-- Scene 6: Glowing Photo Reveal -->
+    <section id="photoScene" class="scene hidden">
+      <div id="photoContainer">
+        <div class="photo-inner-frame">
+          <img class="friend-photo" src="assets/images/friend.jpeg" alt="Friend Portrait">
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 7: Vintage Letter scroll unfolding -->
+    <section id="letterScene" class="scene hidden">
+      <div class="vintage-letter-container">
+        <div class="vintage-letter">
+          
+          <!-- Wax Seal Button -->
+          <div id="waxSeal">
+            <div class="wax-left">
+              <div class="wax-seal-part"></div>
+            </div>
+            <div class="wax-right">
+              <div class="wax-seal-part"></div>
+            </div>
+          </div>
+          
+          <!-- Scrollable parchment body -->
+          <div class="parchment-body">
+            <div id="typedText" class="letter-text"></div>
+            <!-- Hand drawn SVG signature -->
+            <div class="signature-container">
+              <svg class="signature-svg" viewBox="0 0 200 65">
+                <path id="signaturePath" d="M 22 45 C 38 18, 42 22, 60 48 C 72 65, 80 12, 98 40 C 112 55, 118 14, 130 42 C 140 55, 148 38, 156 28 C 162 18, 172 20, 182 45" />
+              </svg>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 8: Grand Celebration Text Overlay -->
+    <section id="celebrationScene" class="scene hidden">
+      <h2 id="celebrationText">🎉 HAPPY BIRTHDAY VIBHA 🎉</h2>
+    </section>
+
+    <!-- Scene 9: Final Quote and Screen Fade -->
+    <section id="quoteScene" class="scene hidden">
+      <p id="finalQuoteText">"Some friendships are written in the stars."</p>
+    </section>
+
+  </div>
+
+  <!-- Modular Scripts -->
+  <script src="js/libs/three.min.js"></script>
+  <script src="js/libs/OrbitControls.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="js/music.js?v=4"></script>
+  <script src="js/stars.js?v=4"></script>
+  <script src="js/particles.js?v=4"></script>
+  <script src="js/fireworks.js?v=4"></script>
+  <script src="js/giftbox.js?v=4"></script>
+  <script src="js/letter.js?v=4"></script>
+  <script src="js/effects.js?v=4"></script>
+  <script src="js/main.js?v=4"></script>
+
+</body>
+</html>
